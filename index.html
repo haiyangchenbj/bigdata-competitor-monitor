@@ -1,10 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html data-public-data="./data/site.json" lang="zh-CN">
 <head>
-
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
-  <meta content="light" name="color-scheme">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <title>腾讯云大数据竞品情报工作台</title>
   <style>
     :root {
@@ -381,7 +380,7 @@
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <div class="app-shell">
-    <aside aria-label="主导航" class="rail">
+    <aside class="rail" aria-label="主导航">
       <div class="brand">
         <div class="brand-mark"><span aria-hidden="true"></span><span>COMPETITIVE INTELLIGENCE</span></div>
         <div class="brand-name">腾讯云大数据<br>竞品情报工作台</div>
@@ -390,12 +389,12 @@
       <div style="width:100%">
         <div class="nav-label">工作区</div>
         <nav class="nav-list">
-          <button aria-current="page" class="nav-button" data-view="overview"><span aria-hidden="true" class="nav-icon">◫</span><span class="nav-text">一页速览</span></button>
-          <button class="nav-button" data-view="brand-signals"><span aria-hidden="true" class="nav-icon">✳</span><span class="nav-text">品牌观察</span></button>
-          <button class="nav-button" data-view="events"><span aria-hidden="true" class="nav-icon">▤</span><span class="nav-text">产品事件</span></button>
-          <button class="nav-button" data-view="competitors"><span aria-hidden="true" class="nav-icon">⌘</span><span class="nav-text">竞品范围</span></button>
-          <button class="nav-button" data-view="sources"><span aria-hidden="true" class="nav-icon">◎</span><span class="nav-text">来源注册表</span></button>
-          <button class="nav-button" data-view="actions"><span aria-hidden="true" class="nav-icon">↗</span><span class="nav-text">跟进事项</span></button>
+          <button class="nav-button" data-view="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span><span class="nav-text">一页速览</span></button>
+          <button class="nav-button" data-view="brand-signals"><span class="nav-icon" aria-hidden="true">✳</span><span class="nav-text">品牌观察</span></button>
+          <button class="nav-button" data-view="events"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-text">产品事件</span></button>
+          <button class="nav-button" data-view="competitors"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-text">竞品范围</span></button>
+          <button class="nav-button" data-view="sources"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-text">来源注册表</span></button>
+          <button class="nav-button" data-view="actions"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-text">跟进事项</span></button>
         </nav>
       </div>
       <div class="rail-note"><strong>范围原则</strong>先看产品与场景的重叠，再判断竞争关系。未核验的信息不进入正式结论。</div>
@@ -404,10 +403,10 @@
     <main class="main" id="main-content">
       <div class="topbar">
         <div class="eyebrow">公开镜像 / 只读</div>
-        <div class="updated"><span aria-hidden="true" class="pulse"></span><span id="last-check">来源尚未完成首轮试跑</span></div>
+        <div class="updated"><span class="pulse" aria-hidden="true"></span><span id="last-check">来源尚未完成首轮试跑</span></div>
       </div>
-      <div class="error-banner" id="error-banner" role="alert"></div>
-      <section aria-labelledby="page-title" class="view active" id="view-overview">
+      <div id="error-banner" class="error-banner" role="alert"></div>
+      <section class="view active" id="view-overview" aria-labelledby="page-title">
         <header class="page-head">
           <div>
             <div class="eyebrow">品牌市场竞争情报</div>
@@ -417,13 +416,13 @@
           
         </header>
         <div class="overview-grid">
-          <section aria-label="本期监测范围" class="lead-panel">
+          <section class="lead-panel" aria-label="本期监测范围">
             <div class="lead-kicker"><span aria-hidden="true">◆</span> V1 监测口径</div>
             <h2 class="lead-title">固定观察三家国内平台，专项池按产品和场景启动</h2>
             <p class="lead-copy">直接竞争要落到具体产品与客户项目。国际平台用于产品和叙事参照；若没有项目证据，不自动计为境内销售竞品。</p>
             <div class="lead-foot"><span class="scope-chip">阿里云 · 华为云 · 火山引擎</span><span class="scope-chip">专项：百度 · 专业厂商 · 星环</span><span class="scope-chip">全球参照：5 家</span></div>
           </section>
-          <section aria-label="运行状态" class="status-panel">
+          <section class="status-panel" aria-label="运行状态">
             <div>
               <div class="status-label">运行状态</div>
               <div class="status-title">首轮基线准备中</div>
@@ -436,67 +435,67 @@
             </div>
           </section>
         </div>
-        <div aria-label="如何阅读这张看板" class="reading-guide">
+        <div class="reading-guide" aria-label="如何阅读这张看板">
           <div class="guide-step"><span class="guide-number">01</span><span><strong>范围</strong><span>哪些公司、哪些产品</span></span></div>
           <div class="guide-step"><span class="guide-number">02</span><span><strong>信号</strong><span>品牌表达与产品变化</span></span></div>
           <div class="guide-step"><span class="guide-number">03</span><span><strong>判断</strong><span>事实有证据，结论经复核</span></span></div>
           <div class="guide-step"><span class="guide-number">04</span><span><strong>行动</strong><span>跟进有负责人和结果</span></span></div>
         </div>
-        <div aria-label="关键指标" class="metric-row">
-          <div class="metric"><span class="metric-label">竞品观察对象</span><strong class="metric-value" data-sp-bindable="database" data-sp-database-id="LX7cTeipv7QggiTNOhui9W" id="metric-competitors">—</strong><div class="metric-foot">按角色分层，不等同直接竞品</div></div>
-          <div class="metric"><span class="metric-label">已登记来源</span><strong class="metric-value" data-sp-bindable="database" data-sp-database-id="pYKCZiewYZMnCu2oacDHAR" id="metric-sources">—</strong><div class="metric-foot">尚待逐项完成试跑</div></div>
-          <div class="metric"><span class="metric-label">待研判观察</span><strong class="metric-value" data-sp-bindable="database" data-sp-database-id="DDi1sSKWyytQwPhqzw97Rz" id="metric-pending">—</strong><div class="metric-foot">只计已录入的事实记录</div></div>
-          <div class="metric"><span class="metric-label">进行中行动</span><strong class="metric-value" data-sp-bindable="database" data-sp-database-id="GO7cBEQ90vT4tx77KsGRjz" id="metric-actions">—</strong><div class="metric-foot">需明确负责人后形成闭环</div></div>
+        <div class="metric-row" aria-label="关键指标">
+          <div class="metric"><span class="metric-label">竞品观察对象</span><strong class="metric-value" id="metric-competitors" data-sp-bindable="database" data-sp-database-id="LX7cTeipv7QggiTNOhui9W">—</strong><div class="metric-foot">按角色分层，不等同直接竞品</div></div>
+          <div class="metric"><span class="metric-label">已登记来源</span><strong class="metric-value" id="metric-sources" data-sp-bindable="database" data-sp-database-id="pYKCZiewYZMnCu2oacDHAR">—</strong><div class="metric-foot">尚待逐项完成试跑</div></div>
+          <div class="metric"><span class="metric-label">待研判观察</span><strong class="metric-value" id="metric-pending" data-sp-bindable="database" data-sp-database-id="DDi1sSKWyytQwPhqzw97Rz">—</strong><div class="metric-foot">只计已录入的事实记录</div></div>
+          <div class="metric"><span class="metric-label">进行中行动</span><strong class="metric-value" id="metric-actions" data-sp-bindable="database" data-sp-database-id="GO7cBEQ90vT4tx77KsGRjz">—</strong><div class="metric-foot">需明确负责人后形成闭环</div></div>
         </div>
         <div class="section-head"><div><h2>最新观察</h2><p>按发现时间排列；一条转载不计为多项独立证据。</p></div><button class="section-link" data-nav="events">查看事件观察 →</button></div>
         <div class="signal-layout">
           <section class="panel"><div class="panel-head"><h3>近期产品与市场事件</h3><span class="pill" id="event-count">0 条</span></div><div class="panel-body" id="recent-events"><div class="loading">正在读取工作台数据</div></div></section>
-          <section class="panel"><div class="panel-head"><h3>观察结构</h3><span class="pill">按专题</span></div><div class="panel-body"><div class="priority-list" id="theme-breakdown"></div><div class="source-note">任何“直接竞品”结论都需要产品、区域和客户项目的对应依据；否则保持在观察或参照层。</div></div></section>
+          <section class="panel"><div class="panel-head"><h3>观察结构</h3><span class="pill">按专题</span></div><div class="panel-body"><div id="theme-breakdown" class="priority-list"></div><div class="source-note">任何“直接竞品”结论都需要产品、区域和客户项目的对应依据；否则保持在观察或参照层。</div></div></section>
         </div>
         <div class="section-head"><div><h2>品牌表达雷达</h2><p>单独观察竞争对手如何定位自己、讲述价值和进入客户视野。</p></div><button class="section-link" data-nav="brand-signals">查看品牌观察 →</button></div>
         <div class="brand-overview">
-          <section class="panel"><div class="panel-head"><h3>品牌信息结构</h3><span class="pill" data-sp-bindable="database" data-sp-database-id="AGQVZpaiNLVfXEDra5AFZd" id="brand-signal-count">0 条品牌信号</span></div><div class="panel-body"><div class="brand-mix" id="brand-topic-mix"></div><div class="source-note">品牌观察覆盖定位与叙事、营销战役、客户案例、行业活动及管理层表达。统计仅反映已收录样本，不代表市场声量排名。</div></div></section>
+          <section class="panel"><div class="panel-head"><h3>品牌信息结构</h3><span class="pill" id="brand-signal-count" data-sp-bindable="database" data-sp-database-id="AGQVZpaiNLVfXEDra5AFZd">0 条品牌信号</span></div><div class="panel-body"><div class="brand-mix" id="brand-topic-mix"></div><div class="source-note">品牌观察覆盖定位与叙事、营销战役、客户案例、行业活动及管理层表达。统计仅反映已收录样本，不代表市场声量排名。</div></div></section>
           <section class="panel"><div class="panel-head"><h3>最近的品牌表达</h3></div><div class="panel-body"><div class="brand-card-list" id="brand-recent"><div class="loading">正在读取品牌观察</div></div></div></section>
         </div>
       </section>
 
-      <section aria-labelledby="brand-signals-title" class="view" id="view-brand-signals">
+      <section class="view" id="view-brand-signals" aria-labelledby="brand-signals-title">
         <header class="page-head"><div><div class="eyebrow">Brand narrative radar</div><h1 id="brand-signals-title">品牌观察</h1><p class="page-intro">记录竞品在品牌定位、核心叙事、营销战役、客户案例、行业活动和管理层表达上的公开信息；品牌表达与具体产品功能分开看。</p></div></header>
         <div class="notice">只记录可回查的公开表达，不把传播声量直接当作产品能力或市场份额。每条记录保留原文、发布日期和证据等级。</div>
-        <div class="toolbar"><input aria-label="搜索品牌观察" class="field-control search-control" id="brand-search" placeholder="搜索公司、品牌表达、受众或渠道" type="search"><select aria-label="按竞品筛选品牌信号" class="field-control" id="brand-company-filter"><option value>全部公司</option></select><select aria-label="按品牌主题筛选" class="field-control" id="brand-topic-filter"><option value>全部品牌主题</option></select></div>
+        <div class="toolbar"><input class="field-control search-control" id="brand-search" type="search" aria-label="搜索品牌观察" placeholder="搜索公司、品牌表达、受众或渠道"><select class="field-control" id="brand-company-filter" aria-label="按竞品筛选品牌信号"><option value="">全部公司</option></select><select class="field-control" id="brand-topic-filter" aria-label="按品牌主题筛选"><option value="">全部品牌主题</option></select></div>
         <div class="brand-page-grid" id="brand-signal-list"><div class="loading">正在读取品牌观察</div></div>
       </section>
 
-      <section aria-labelledby="events-title" class="view" id="view-events">
+      <section class="view" id="view-events" aria-labelledby="events-title">
         <header class="page-head"><div><div class="eyebrow">Evidence stream</div><h1 id="events-title">事件观察</h1><p class="page-intro">这里只录入可回查的事实与原始来源；市场影响判断和行动建议在对应记录中另行登记。</p></div></header>
         <div class="notice">记录要求：保留原文链接、发布时间或发现时间、产品映射和证据等级。找不到发布日期时写“未核实”，不要用正文事件日期代替。</div>
         <div class="toolbar">
-          <input aria-label="搜索事件" class="field-control search-control" id="event-search" placeholder="搜索标题、产品、公司或主题" type="search">
-          <select aria-label="按竞品筛选" class="field-control" id="event-company-filter"><option value>全部竞品</option></select>
-          <select aria-label="按主题筛选" class="field-control" id="event-theme-filter"><option value>全部主题</option></select>
+          <input class="field-control search-control" id="event-search" type="search" aria-label="搜索事件" placeholder="搜索标题、产品、公司或主题">
+          <select class="field-control" id="event-company-filter" aria-label="按竞品筛选"><option value="">全部竞品</option></select>
+          <select class="field-control" id="event-theme-filter" aria-label="按主题筛选"><option value="">全部主题</option></select>
         </div>
         <div class="table-wrap" id="event-table-wrap"><div class="loading">正在读取事件</div></div>
       </section>
 
-      <section aria-labelledby="competitors-title" class="view" id="view-competitors">
+      <section class="view" id="view-competitors" aria-labelledby="competitors-title">
         <header class="page-head"><div><div class="eyebrow">Competitive map</div><h1 id="competitors-title">竞品范围</h1><p class="page-intro">观察池是监测导航，不是竞争关系判决。每个产品映射都保留触发条件。</p></div></header>
-        <div class="toolbar"><input aria-label="搜索竞品" class="field-control search-control" id="company-search" placeholder="搜索公司、角色或产品线" type="search"><select aria-label="按角色筛选" class="field-control" id="company-role-filter"><option value>全部角色</option></select></div>
-        <div class="company-grid" id="company-grid"><div class="loading">正在读取竞品池</div></div>
+        <div class="toolbar"><input class="field-control search-control" id="company-search" type="search" aria-label="搜索竞品" placeholder="搜索公司、角色或产品线"><select class="field-control" id="company-role-filter" aria-label="按角色筛选"><option value="">全部角色</option></select></div>
+        <div id="company-grid" class="company-grid"><div class="loading">正在读取竞品池</div></div>
         <div class="section-head"><div><h2>产品线映射</h2><p>候选映射按来源和场景核验；同一厂商在不同部署形态下可能属于不同竞争角色。</p></div></div>
         <div class="table-wrap" id="mapping-table-wrap"><div class="loading">正在读取产品映射</div></div>
       </section>
 
-      <section aria-labelledby="sources-title" class="view" id="view-sources">
+      <section class="view" id="view-sources" aria-labelledby="sources-title">
         <header class="page-head"><div><div class="eyebrow">Source registry</div><h1 id="sources-title">来源注册表</h1><p class="page-intro">登记来源能证明什么、怎样检查和当前健康状态。页面已建立来源清单，实际抓取成功率尚未验证。</p></div></header>
         <div class="notice">初始来源以厂商官方产品页/文档为主，状态均为“待试跑”。在跑通采集并确认页面变化可识别之前，不显示“监控正常”。</div>
-        <div class="toolbar"><input aria-label="搜索来源" class="field-control search-control" id="source-search" placeholder="搜索公司、产品、来源名称" type="search"><select aria-label="按来源状态筛选" class="field-control" id="source-status-filter"><option value>全部状态</option></select></div>
+        <div class="toolbar"><input class="field-control search-control" id="source-search" type="search" aria-label="搜索来源" placeholder="搜索公司、产品、来源名称"><select class="field-control" id="source-status-filter" aria-label="按来源状态筛选"><option value="">全部状态</option></select></div>
         <div class="table-wrap" id="source-table-wrap"><div class="loading">正在读取来源</div></div>
       </section>
 
-      <section aria-labelledby="actions-title" class="view" id="view-actions">
+      <section class="view" id="view-actions" aria-labelledby="actions-title">
         <header class="page-head"><div><div class="eyebrow">Follow-up queue</div><h1 id="actions-title">跟进事项</h1><p class="page-intro">把待核验的问题变成有责任人、有结果证据的工作项。负责人、权限与提醒策略尚未配置。</p></div></header>
-        <div class="toolbar"><select aria-label="按行动状态筛选" class="field-control" id="action-status-filter"><option value>全部状态</option></select></div>
-        <div class="action-board" id="action-board"><div class="loading">正在读取行动项</div></div>
+        <div class="toolbar"><select class="field-control" id="action-status-filter" aria-label="按行动状态筛选"><option value="">全部状态</option></select></div>
+        <div id="action-board" class="action-board"><div class="loading">正在读取行动项</div></div>
       </section>
     </main>
   </div>
