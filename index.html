@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="腾讯云大数据竞品公开信息观察快照">
+  <title>腾讯云大数据竞品观察</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5f1;
+      --surface: #fffefa;
+      --ink: #202b38;
+      --ink-soft: #4d5966;
+      --muted: #737c84;
+      --rule: #d9dcd8;
+      --blue: #335e7d;
+      --blue-pale: #e8eef1;
+      --ochre: #9a6e2f;
+      --ochre-pale: #f1eadc;
+      --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --sans: "Aptos", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --page-width: 1440px;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.55; }
+    button, input, select { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9a6e2f; outline-offset: 3px; }
+    .page { width: min(var(--page-width), 100% - 3rem); margin: 0 auto; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0 .8rem; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    .masthead strong { color: var(--ink); font-weight: 700; }
+    .masthead-right { display: flex; gap: .6rem; align-items: center; }
+    .status-dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--ochre); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(16rem, .7fr); gap: clamp(2rem, 6vw, 7rem); align-items: end; padding: clamp(2.5rem, 7vw, 5.8rem) 0 2.2rem; }
+    .eyebrow { color: var(--blue); font-size: .74rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 15ch; margin: .75rem 0 .9rem; font: 500 clamp(2.35rem, 5.4vw, 5rem)/1.06 var(--serif); letter-spacing: -.035em; }
+    .hero-copy { max-width: 45rem; margin: 0; color: var(--ink-soft); font-size: clamp(.95rem, 1.3vw, 1.08rem); }
+    .hero-note { padding: 1.15rem 0 0 1.1rem; border-left: 2px solid var(--ochre); color: var(--ink-soft); font-size: .83rem; }
+    .hero-note strong { display: block; margin-bottom: .3rem; color: var(--ink); font-size: .78rem; letter-spacing: .04em; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .metric { min-height: 6.8rem; padding: 1.05rem 1.15rem 1rem 0; }
+    .metric + .metric { padding-left: 1.15rem; border-left: 1px solid var(--rule); }
+    .metric-label { display: block; color: var(--muted); font-size: .73rem; }
+    .metric-value { display: block; margin-top: .45rem; color: var(--ink); font: 500 1.75rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+    .metric-foot { margin-top: .25rem; color: var(--muted); font-size: .68rem; }
+    .section-bar { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; padding: 2.6rem 0 1rem; }
+    .section-bar h2 { margin: 0; font: 500 clamp(1.45rem, 2.4vw, 2rem)/1.15 var(--serif); }
+    .section-bar p { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; }
+    .view-switch { display: flex; gap: .3rem; padding: .25rem; border: 1px solid var(--rule); background: #eeede8; }
+    .view-button { border: 0; padding: .54rem .8rem; color: var(--ink-soft); background: transparent; font-size: .78rem; cursor: pointer; }
+    .view-button[aria-pressed="true"] { color: var(--surface); background: var(--ink); }
+    .toolbar { display: grid; grid-template-columns: minmax(12rem, 1fr) repeat(2, minmax(9rem, 13rem)) auto; gap: .6rem; align-items: center; padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }
+    .control { min-height: 2.7rem; width: 100%; padding: .55rem .72rem; border: 1px solid var(--rule); border-radius: 0; color: var(--ink); background: var(--surface); font-size: .8rem; }
+    .control::placeholder { color: #8b9296; }
+    .reset { min-height: 2.7rem; padding: .5rem .8rem; border: 1px solid var(--rule); color: var(--blue); background: transparent; font-size: .78rem; cursor: pointer; }
+    .result-line { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0 .85rem; color: var(--muted); font-size: .74rem; }
+    .records { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; padding-bottom: 3.5rem; }
+    .record-list { border-top: 1px solid var(--ink); }
+    .record { display: grid; grid-template-columns: 7.3rem minmax(0, 1fr); gap: 1.2rem; padding: 1.25rem 0 1.35rem; border-bottom: 1px solid var(--rule); }
+    .record-date { padding-top: .18rem; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+    .record-main { min-width: 0; }
+    .record-meta { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; color: var(--muted); font-size: .7rem; }
+    .tag { display: inline-flex; padding: .18rem .45rem; color: var(--blue); background: var(--blue-pale); font-size: .67rem; font-weight: 700; }
+    .tag.grade { color: #735326; background: var(--ochre-pale); }
+    .record h3 { margin: .52rem 0 .35rem; font: 600 1.08rem/1.4 var(--serif); }
+    .record-summary { max-width: 58rem; margin: 0; color: var(--ink-soft); font-size: .83rem; line-height: 1.65; }
+    .record-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; margin-top: .75rem; color: var(--muted); font-size: .7rem; }
+    .record-footer a { text-underline-offset: 3px; }
+    .aside { padding-top: .2rem; }
+    .aside-rule { width: 3.5rem; border-top: 2px solid var(--ochre); }
+    .aside h3 { margin: .9rem 0 .5rem; font: 500 1.25rem/1.3 var(--serif); }
+    .aside p { margin: 0; color: var(--ink-soft); font-size: .8rem; }
+    .aside-list { display: grid; gap: .75rem; margin-top: 1.2rem; }
+    .aside-item { padding-top: .7rem; border-top: 1px solid var(--rule); }
+    .aside-item strong { display: block; font-size: .76rem; }
+    .aside-item span { display: block; margin-top: .2rem; color: var(--muted); font-size: .72rem; }
+    .empty { padding: 2rem 1rem; border-bottom: 1px solid var(--rule); color: var(--muted); text-align: center; }
+    .empty strong { display: block; margin-bottom: .35rem; color: var(--ink); font: 500 1.18rem var(--serif); }
+    .empty p { max-width: 32rem; margin: 0 auto; font-size: .78rem; }
+    .error { display: none; margin: 1rem 0; padding: .8rem 1rem; border-left: 3px solid #a34536; color: #7a3028; background: #f5e8e5; font-size: .8rem; }
+    .error.visible { display: block; }
+    .footnote { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .7rem; }
+    .hidden { display: none !important; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+      .hero-note { max-width: 38rem; }
+      .records { grid-template-columns: 1fr; }
+      .aside { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+      .aside-rule { grid-column: 1 / -1; }
+      .aside h3 { margin-top: 0; }
+      .aside-list { margin-top: 0; }
+    }
+    @media (max-width: 620px) {
+      .page { width: min(var(--page-width), 100% - 1.5rem); }
+      .masthead { align-items: start; flex-direction: column; gap: .35rem; }
+      .hero { padding-top: 2.6rem; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric { min-height: 6.2rem; padding: .85rem .7rem .85rem 0; }
+      .metric + .metric { padding-left: .7rem; }
+      .metric:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+      .metric:nth-child(4) { border-top: 1px solid var(--rule); }
+      .section-bar { align-items: start; flex-direction: column; }
+      .view-switch { width: 100%; }
+      .view-button { flex: 1; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar .search { grid-column: 1 / -1; }
+      .record { grid-template-columns: 1fr; gap: .35rem; }
+      .record-date { font-size: .68rem; }
+      .aside { grid-template-columns: 1fr; }
+      .footnote { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <strong>腾讯云大数据 · 市场观察</strong>
+      <div class="masthead-right"><span class="status-dot" aria-hidden="true"></span><span>公开信息快照 · 只读</span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Market signals / Public sources</div>
+        <h1 id="page-title">看见市场变化，<br>回到原始证据。</h1>
+        <p class="hero-copy">跟踪公开来源中的产品变化与品牌表达。每条观察都保留来源链接；页面只展示经核验、适合公开的事实与摘要。</p>
+      </div>
+      <div class="hero-note"><strong>阅读边界</strong>本页不展示内部研判、责任人或行动事项。空白代表当前没有已发布的观察，不代表市场没有变化。</div>
+    </section>
+
+    <section class="metrics" aria-label="公开快照概览">
+      <div class="metric"><span class="metric-label">公开产品与市场事件</span><strong class="metric-value" id="metric-events">—</strong><div class="metric-foot">仅计入已核验条目</div></div>
+      <div class="metric"><span class="metric-label">品牌传播观察</span><strong class="metric-value" id="metric-brand">—</strong><div class="metric-foot">定位、叙事、案例与活动</div></div>
+      <div class="metric"><span class="metric-label">涉及公司</span><strong class="metric-value" id="metric-companies">—</strong><div class="metric-foot">按公开条目去重</div></div>
+      <div class="metric"><span class="metric-label">快照更新</span><strong class="metric-value" id="metric-updated">—</strong><div class="metric-foot">以数据文件记录为准</div></div>
+    </section>
+
+    <section aria-labelledby="browse-title">
+      <div class="section-bar">
+        <div><div class="eyebrow">Browse the archive</div><h2 id="browse-title">公开信号档案</h2><p>按主题和公司筛选；点击原文链接核对上下文。</p></div>
+        <div class="view-switch" role="group" aria-label="选择观察类型">
+          <button class="view-button" type="button" data-view="events" aria-pressed="true">产品与市场</button>
+          <button class="view-button" type="button" data-view="brand" aria-pressed="false">品牌观察</button>
+        </div>
+      </div>
+      <div id="error" class="error" role="alert"></div>
+      <div class="toolbar" aria-label="筛选公开信号">
+        <input id="search" class="control search" type="search" placeholder="搜索标题、公司、产品或摘要" aria-label="搜索公开信号">
+        <select id="company" class="control" aria-label="按公司筛选"><option value="">全部公司</option></select>
+        <select id="theme" class="control" aria-label="按主题筛选"><option value="">全部主题</option></select>
+        <button id="reset" class="reset" type="button">重置筛选</button>
+      </div>
+      <div class="result-line"><span id="result-count">正在读取公开快照</span><span id="snapshot-date"></span></div>
+      <div class="records">
+        <div id="record-list" class="record-list" aria-live="polite"></div>
+        <aside class="aside" aria-label="观察说明">
+          <div class="aside-rule" aria-hidden="true"></div>
+          <div><h3 id="aside-title">先看变化，再看证据</h3><p id="aside-copy">公开材料能说明发布方如何描述产品、案例和市场方向；适用区域、版本及商业条件仍以原文为准。</p></div>
+          <div id="aside-list" class="aside-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footnote"><span>公开来源整理 · 内容以原始链接为准</span><span>本页为只读快照，不构成产品评价或商业承诺</span></footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var snapshot = { meta: {}, events: [], brandSignals: [] };
+      var activeView = "events";
+      var $ = function (selector) { return document.querySelector(selector); };
+      var text = function (value) { return value == null ? "" : String(value); };
+      var safeUrl = function (value) {
+        try { var url = new URL(value); return url.protocol === "https:" ? url.href : ""; }
+        catch (error) { return ""; }
+      };
+      var dateLabel = function (value) {
+        if (!value) return "日期未注明";
+        var date = new Date(value);
+        return isNaN(date.getTime()) ? text(value) : new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+      };
+      var getRows = function () { return activeView === "events" ? snapshot.events : snapshot.brandSignals; };
+      var byDate = function (rows) {
+        return rows.slice().sort(function (a, b) {
+          var av = new Date(a.publishedAt || a.discoveredAt || 0).getTime() || 0;
+          var bv = new Date(b.publishedAt || b.discoveredAt || 0).getTime() || 0;
+          return bv - av;
+        });
+      };
+      function addText(parent, tag, className, value) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        node.textContent = text(value);
+        parent.appendChild(node);
+        return node;
+      }
+      function uniqueValues(rows, key) {
+        return Array.from(new Set(rows.map(function (row) { return text(row[key]).trim(); }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, "zh-CN"); });
+      }
+      function setSelect(select, values, firstLabel) {
+        var current = select.value;
+        select.textContent = "";
+        var first = document.createElement("option");
+        first.value = "";
+        first.textContent = firstLabel;
+        select.appendChild(first);
+        values.forEach(function (value) { var option = document.createElement("option"); option.value = value; option.textContent = value; select.appendChild(option); });
+        if (values.indexOf(current) >= 0) select.value = current;
+      }
+      function rowBag(row) {
+        return [row.title, row.company, row.product, row.ourLine, row.topic, row.summary, row.sourceName, row.campaign].map(text).join(" ").toLocaleLowerCase("zh-CN");
+      }
+      function filteredRows() {
+        var rows = getRows();
+        var query = $("#search").value.trim().toLocaleLowerCase("zh-CN");
+        var company = $("#company").value;
+        var theme = $("#theme").value;
+        return byDate(rows).filter(function (row) {
+          return (!query || rowBag(row).indexOf(query) >= 0) && (!company || text(row.company) === company) && (!theme || text(row.topic) === theme);
+        });
+      }
+      function createTag(label, isGrade) {
+        var span = document.createElement("span");
+        span.className = isGrade ? "tag grade" : "tag";
+        span.textContent = text(label);
+        return span;
+      }
+      function renderRecord(row) {
+        var article = document.createElement("article");
+        article.className = "record";
+        addText(article, "div", "record-date", dateLabel(row.publishedAt || row.discoveredAt));
+        var main = document.createElement("div");
+        main.className = "record-main";
+        var meta = document.createElement("div");
+        meta.className = "record-meta";
+        if (row.company) meta.appendChild(createTag(row.company, false));
+        if (row.topic) meta.appendChild(createTag(row.topic, false));
+        if (row.evidence) meta.appendChild(createTag(row.evidence, true));
+        if (row.product) addText(meta, "span", "", row.product);
+        main.appendChild(meta);
+        addText(main, "h3", "", row.title || "未命名公开观察");
+        addText(main, "p", "record-summary", row.summary || "暂无摘要。");
+        var footer = document.createElement("div");
+        footer.className = "record-footer";
+        addText(footer, "span", "", [row.sourceName, row.ourLine].filter(Boolean).join(" · "));
+        var href = safeUrl(row.sourceUrl);
+        if (href) {
+          var link = document.createElement("a");
+          link.href = href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "查看原文";
+          footer.appendChild(link);
+        }
+        main.appendChild(footer);
+        article.appendChild(main);
+        return article;
+      }
+      function render() {
+        var rows = filteredRows();
+        var host = $("#record-list");
+        host.textContent = "";
+        $("#result-count").textContent = rows.length + " 条公开观察";
+        $("#snapshot-date").textContent = snapshot.meta.updatedAt ? "更新于 " + dateLabel(snapshot.meta.updatedAt) : "尚无已发布快照日期";
+        if (!rows.length) {
+          var empty = document.createElement("div");
+          empty.className = "empty";
+          addText(empty, "strong", "", getRows().length ? "当前筛选下没有匹配条目" : "首批公开观察尚未发布");
+          addText(empty, "p", "", getRows().length ? "可以调整搜索词或筛选条件。" : "来源核验并通过公开审核的产品与品牌观察会在此出现。这里没有记录，不代表市场没有变化。");
+          host.appendChild(empty);
+          return;
+        }
+        rows.forEach(function (row) { host.appendChild(renderRecord(row)); });
+      }
+      function updateMetrics() {
+        var all = snapshot.events.concat(snapshot.brandSignals);
+        $("#metric-events").textContent = String(snapshot.events.length);
+        $("#metric-brand").textContent = String(snapshot.brandSignals.length);
+        $("#metric-companies").textContent = String(new Set(all.map(function (row) { return text(row.company).trim(); }).filter(Boolean)).size);
+        $("#metric-updated").textContent = snapshot.meta.updatedAt ? dateLabel(snapshot.meta.updatedAt) : "—";
+        $("#snapshot-date").textContent = snapshot.meta.updatedAt ? "更新于 " + dateLabel(snapshot.meta.updatedAt) : "尚无已发布快照日期";
+      }
+      function updateFilters() {
+        var rows = getRows();
+        setSelect($("#company"), uniqueValues(rows, "company"), "全部公司");
+        setSelect($("#theme"), uniqueValues(rows, "topic"), "全部主题");
+      }
+      function switchView(view) {
+        activeView = view === "brand" ? "brand" : "events";
+        document.querySelectorAll("[data-view]").forEach(function (button) { button.setAttribute("aria-pressed", String(button.getAttribute("data-view") === activeView)); });
+        $("#browse-title").textContent = activeView === "events" ? "公开信号档案" : "品牌表达观察";
+        $("#aside-title").textContent = activeView === "events" ? "先看变化，再看证据" : "品牌表达也需要上下文";
+        $("#aside-copy").textContent = activeView === "events" ? "公开材料能说明发布方如何描述产品、案例和市场方向；适用区域、版本及商业条件仍以原文为准。" : "定位、传播活动与客户案例按原始来源记录。单次表达不代表长期策略，跨期趋势需要连续证据支持。";
+        updateFilters();
+        render();
+      }
+      function showError(message) {
+        var node = $("#error");
+        node.textContent = message;
+        node.classList.add("visible");
+      }
+      document.querySelectorAll("[data-view]").forEach(function (button) { button.addEventListener("click", function () { switchView(button.getAttribute("data-view")); }); });
+      ["#search", "#company", "#theme"].forEach(function (selector) { $(selector).addEventListener(selector === "#search" ? "input" : "change", render); });
+      $("#reset").addEventListener("click", function () { $("#search").value = ""; $("#company").value = ""; $("#theme").value = ""; render(); });
+      fetch("./data/site.json", { cache: "no-store" }).then(function (response) {
+        if (!response.ok) throw new Error("公开快照加载失败");
+        return response.json();
+      }).then(function (data) {
+        if (!data || !data.meta || !Array.isArray(data.events) || !Array.isArray(data.brandSignals)) throw new Error("公开快照格式不完整");
+        snapshot = data;
+        updateMetrics();
+        updateFilters();
+        render();
+      }).catch(function () {
+        $("#metric-events").textContent = "—";
+        $("#metric-brand").textContent = "—";
+        $("#metric-companies").textContent = "—";
+        $("#metric-updated").textContent = "—";
+        $("#result-count").textContent = "公开快照暂不可用";
+        showError("暂时无法读取公开数据文件。请稍后刷新；页面没有用演示数据替代真实快照。");
+        $("#record-list").textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>
