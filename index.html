@@ -168,11 +168,6 @@
     .table-caption { margin: .5rem 0 .8rem; color: var(--muted); font-size: .75rem; }
     .source-link { display: inline-block; max-width: 25rem; overflow-wrap: anywhere; }
     .source-status { min-width: 6rem; }
-    .action-board { display: grid; gap: .7rem; }
-    .action-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
-    .action-title { margin: 0; color: var(--ink); font-size: .88rem; font-weight: 720; }
-    .action-meta { margin-top: .35rem; color: var(--muted); font-size: .73rem; }
-    .action-status { align-self: start; }
     .loading { min-height: 11rem; display: grid; place-items: center; color: var(--muted); font-size: .85rem; }
     .loading:before { content: ""; width: 1rem; height: 1rem; margin-right: .6rem; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -349,9 +344,6 @@
     .company-name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; }
     .company-boundary { line-height: 1.7; }
     .map-chip { border-radius: .15rem; color: var(--ink-soft); background: var(--surface-blue); }
-    .action-row { padding: .9rem .15rem; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
-    .action-board .action-row:last-child { border-bottom: 1px solid var(--line); }
-    .action-title { font-family: var(--font-display); font-size: .96rem; font-weight: 600; }
     .notice { padding: .8rem 1rem; border-left: 1px solid var(--blue); border-radius: 0; color: var(--ink-soft); background: var(--surface-blue); font-size: .75rem; }
     .error-banner { border-radius: .2rem; }
     .toast { border-radius: .25rem; background: var(--ink); box-shadow: var(--shadow-soft); }
@@ -375,6 +367,84 @@
       .metric:nth-child(4) { border-top: 1px solid var(--line); }
       .main { padding: 1.15rem .9rem 2rem; }
     }
+    /* Compact editorial overview: put current signals before guidance. */
+    .topbar { margin-bottom: .9rem; }
+    .overview-head { margin-bottom: .75rem; }
+    .overview-head .page-intro { margin-top: .4rem; max-width: 68rem; }
+    .overview-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin: .75rem 0 1rem; border: 0; }
+    .overview-metrics .metric { min-height: 5.25rem; padding: .72rem .82rem; border: 1px solid var(--line); background: var(--surface); }
+    .overview-metrics .metric + .metric { border-left: 1px solid var(--line); }
+    .overview-metrics .metric-value { margin-top: .3rem; font-size: 1.7rem; }
+    .overview-metrics .metric-foot { margin-top: .08rem; font-size: .66rem; }
+    .overview-grid { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .85fr); gap: .8rem; }
+    .overview-grid .lead-panel { min-height: 0; padding: 1rem 1.1rem; justify-content: center; }
+    .overview-grid .lead-title { max-width: 42rem; margin: .35rem 0 .25rem; font-size: clamp(1.08rem, 1.7vw, 1.4rem); line-height: 1.32; }
+    .overview-grid .lead-copy { max-width: 50rem; font-size: .75rem; line-height: 1.55; }
+    .overview-grid .lead-foot { margin-top: .68rem; gap: .35rem; }
+    .overview-grid .scope-chip { padding: .24rem .42rem; font-size: .64rem; }
+    .overview-grid .status-panel { padding: .9rem 1rem; }
+    .overview-grid .status-title { margin: .28rem 0; font-size: .9rem; }
+    .overview-grid .status-title strong { display: inline; margin-right: .12rem; font-family: var(--font-display); font-size: 1.65rem; font-weight: 600; }
+    .overview-grid .status-copy { max-width: 28rem; font-size: .71rem; line-height: 1.45; }
+    .overview-grid .status-list { gap: .3rem; margin-top: .55rem; }
+    .overview-grid .status-row { padding-top: .35rem; font-size: .7rem; }
+    #view-overview .section-head { margin: 1.15rem 0 .55rem; padding-bottom: .45rem; }
+    #view-overview .section-head p { margin-top: .15rem; font-size: .69rem; }
+    #view-overview .signal-layout { grid-template-columns: minmax(0, 1.65fr) minmax(15rem, .8fr); gap: .8rem; }
+    #view-overview .panel-head { padding: .62rem .78rem; }
+    #view-overview .panel-body { padding: .65rem .78rem; }
+    .recent-event-list { display: grid; gap: 0; }
+    .recent-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: .62rem 0; border-bottom: 1px solid var(--line); }
+    .recent-item:first-child { padding-top: .1rem; }
+    .recent-item:last-child { border-bottom: 0; }
+    .recent-title { margin: 0; color: var(--ink); font-size: .82rem; line-height: 1.38; font-weight: 700; }
+    .recent-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .65rem; color: var(--muted); font-size: .66rem; }
+    .recent-map { color: var(--ink-soft); font-size: .7rem; line-height: 1.4; }
+    .recent-fact { display: -webkit-box; margin: 0; overflow: hidden; color: var(--ink-soft); font-size: .69rem; line-height: 1.42; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .recent-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+    #view-overview .priority-list { gap: .38rem; }
+    #view-overview .source-note { margin-top: .7rem; padding: .62rem .7rem; font-size: .68rem; line-height: 1.45; }
+    #view-overview .brand-overview { margin-top: .45rem; }
+    #view-overview .brand-mix-row { padding: .38rem 0; font-size: .7rem; }
+    @media (max-width: 960px) {
+      .overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid, #view-overview .signal-layout { grid-template-columns: 1fr; }
+    }
+    /* Brand-first overview: narrative leads, no report counters. */
+    #view-overview .overview-head { margin-bottom: 1.4rem; }
+    #view-overview .overview-head .page-intro { margin-top: .55rem; max-width: 46rem; font-size: .88rem; }
+    #view-overview .section-head { margin: 2.1rem 0 .85rem; padding-bottom: .55rem; }
+    #view-overview .section-head p { margin-top: .18rem; font-size: .72rem; }
+    .focus-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(17rem, .85fr); gap: 1.6rem; align-items: start; }
+    .focus-layout .panel-head { padding: .7rem .1rem; }
+    .focus-layout .panel-body { padding: .35rem .1rem 0; }
+    .focus-item { padding: 1.05rem 0 1.15rem; border-top: 1px solid var(--line); }
+    .focus-item:first-child { border-top: 0; padding-top: .35rem; }
+    .focus-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; color: var(--muted); font-size: .7rem; }
+    .focus-company { color: var(--ink); font-weight: 750; font-size: .74rem; letter-spacing: .02em; }
+    .focus-title { margin: .5rem 0 .4rem; font-family: var(--font-display); font-size: 1.14rem; font-weight: 600; line-height: 1.38; letter-spacing: -.02em; color: var(--ink); }
+    .focus-claim { margin: 0; color: var(--ink-soft); font-size: .84rem; line-height: 1.65; }
+    .focus-context { display: -webkit-box; margin: .5rem 0 0; overflow: hidden; color: var(--muted); font-size: .72rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .focus-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-top: .65rem; color: var(--muted); font-size: .7rem; }
+    .focus-foot .source-link { font-size: .72rem; }
+    .side-item { padding: .8rem 0; border-top: 1px solid var(--line); }
+    .side-item:first-child { border-top: 0; padding-top: .3rem; }
+    .side-title { margin: .38rem 0 .3rem; font-size: .86rem; font-weight: 700; line-height: 1.4; color: var(--ink); }
+    .side-claim { display: -webkit-box; margin: 0; overflow: hidden; color: var(--ink-soft); font-size: .75rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .side-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; margin-top: .45rem; color: var(--muted); font-size: .68rem; }
+    .matrix-others { margin-top: .3rem; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+    .matrix-lead { display: -webkit-box; margin-top: .25rem; overflow: hidden; color: var(--ink-soft); font-size: .74rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .compact-event-list { display: grid; }
+    .compact-event { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: baseline; padding: .7rem .1rem; border-top: 1px solid var(--line); }
+    .compact-event:first-child { border-top: 0; }
+    .compact-event-title { margin: 0; font-size: .84rem; font-weight: 700; line-height: 1.4; color: var(--ink); }
+    .compact-event-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; color: var(--muted); font-size: .7rem; }
+    .compact-event-map { grid-column: 1 / -1; color: var(--ink-soft); font-size: .72rem; }
+    .overview-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 1.5rem; margin-top: 2.2rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+    .scope-line { margin: 0; max-width: 44rem; color: var(--muted); font-size: .7rem; line-height: 1.6; }
+    @media (max-width: 960px) {
+      .focus-layout { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -384,7 +454,7 @@
       <div class="brand">
         <div class="brand-mark"><span aria-hidden="true"></span><span>COMPETITIVE INTELLIGENCE</span></div>
         <div class="brand-name">腾讯云大数据<br>竞品情报工作台</div>
-        <div class="brand-sub">事实 · 研判 · 行动</div>
+        <div class="brand-sub">公开事实 · 品牌观察</div>
       </div>
       <div style="width:100%">
         <div class="nav-label">工作区</div>
@@ -394,81 +464,54 @@
           <button class="nav-button" data-view="events"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-text">产品事件</span></button>
           <button class="nav-button" data-view="competitors"><span class="nav-icon" aria-hidden="true">⌘</span><span class="nav-text">竞品范围</span></button>
           <button class="nav-button" data-view="sources"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-text">来源注册表</span></button>
-          <button class="nav-button" data-view="actions"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-text">跟进事项</span></button>
         </nav>
       </div>
-      <div class="rail-note"><strong>范围原则</strong>先看产品与场景的重叠，再判断竞争关系。未核验的信息不进入正式结论。</div>
+      <div class="rail-note"><strong>个人参考边界</strong>仅收录公开信息与原始来源，不含内部研判、责任人或跟进事项。</div>
     </aside>
 
     <main class="main" id="main-content">
       <div class="topbar">
         <div class="eyebrow">公开镜像 / 只读</div>
-        <div class="updated"><span class="pulse" aria-hidden="true"></span><span id="last-check">来源尚未完成首轮试跑</span></div>
+        <div class="updated"><span class="pulse" aria-hidden="true"></span><span id="last-check">数据读取中</span></div>
       </div>
       <div id="error-banner" class="error-banner" role="alert"></div>
       <section class="view active" id="view-overview" aria-labelledby="page-title">
-        <header class="page-head">
+        <header class="page-head overview-head">
           <div>
-            <div class="eyebrow">品牌市场竞争情报</div>
-            <h1 id="page-title">竞品市场一页速览</h1>
-            <p class="page-intro">先看市场范围与品牌表达，再看产品动态、证据和下一步。这里展示的是已登记的信息，不把“空库”误读成“市场没有变化”。</p>
+            <div class="eyebrow">品牌市场情报 · 2026 年度观察</div>
+            <h1 id="page-title">竞品品牌与定位观察</h1>
+            <p class="page-intro">记录竞品整体品牌主张与重点产品定位的变化。取证限定官网、官方自媒体平台、官方新闻稿与大型发布会公关稿。</p>
           </div>
-          
         </header>
-        <div class="overview-grid">
-          <section class="lead-panel" aria-label="本期监测范围">
-            <div class="lead-kicker"><span aria-hidden="true">◆</span> V1 监测口径</div>
-            <h2 class="lead-title">固定观察三家国内平台，专项池按产品和场景启动</h2>
-            <p class="lead-copy">直接竞争要落到具体产品与客户项目。国际平台用于产品和叙事参照；若没有项目证据，不自动计为境内销售竞品。</p>
-            <div class="lead-foot"><span class="scope-chip">阿里云 · 华为云 · 火山引擎</span><span class="scope-chip">专项：百度 · 专业厂商 · 星环</span><span class="scope-chip">全球参照：5 家</span></div>
+        <div class="section-head"><div><h2>值得关注的品牌与核心叙事</h2><p>按公开发布时间排序；每条保留品牌主题、核心表达、传播渠道与原文。</p></div><button class="section-link" data-nav="brand-signals">全部品牌观察 →</button></div>
+        <div class="focus-layout">
+          <section class="panel" aria-label="整体品牌层变化">
+            <div class="panel-head"><h3>整体品牌层</h3><span class="pill" id="brand-narrative-count">加载中</span></div>
+            <div class="panel-body focus-list" id="brand-narrative-list"><div class="loading">正在读取品牌观察</div></div>
           </section>
-          <section class="status-panel" aria-label="运行状态">
-            <div>
-              <div class="status-label">运行状态</div>
-              <div class="status-title">首轮基线准备中</div>
-              <p class="status-copy">当前已登记官方来源，尚未把搜索结果误记为已监测事件。</p>
-            </div>
-            <div class="status-list">
-              <div class="status-row"><span>来源状态</span><strong id="source-health">加载中</strong></div>
-              <div class="status-row"><span>已核验事件</span><strong id="verified-count">加载中</strong></div>
-              <div class="status-row"><span>跟进状态</span><strong id="action-health">加载中</strong></div>
-            </div>
+          <section class="panel" aria-label="重点产品定位调整">
+            <div class="panel-head"><h3>重点产品定位调整</h3><span class="pill" id="brand-product-count">加载中</span></div>
+            <div class="panel-body focus-side" id="brand-product-list"><div class="loading">正在读取品牌观察</div></div>
           </section>
         </div>
-        <div class="reading-guide" aria-label="如何阅读这张看板">
-          <div class="guide-step"><span class="guide-number">01</span><span><strong>范围</strong><span>哪些公司、哪些产品</span></span></div>
-          <div class="guide-step"><span class="guide-number">02</span><span><strong>信号</strong><span>品牌表达与产品变化</span></span></div>
-          <div class="guide-step"><span class="guide-number">03</span><span><strong>判断</strong><span>事实有证据，结论经复核</span></span></div>
-          <div class="guide-step"><span class="guide-number">04</span><span><strong>行动</strong><span>跟进有负责人和结果</span></span></div>
-        </div>
-        <div class="metric-row" aria-label="关键指标">
-          <div class="metric"><span class="metric-label">竞品观察对象</span><strong class="metric-value" id="metric-competitors" data-sp-bindable="database" data-sp-database-id="LX7cTeipv7QggiTNOhui9W">—</strong><div class="metric-foot">按角色分层，不等同直接竞品</div></div>
-          <div class="metric"><span class="metric-label">已登记来源</span><strong class="metric-value" id="metric-sources" data-sp-bindable="database" data-sp-database-id="pYKCZiewYZMnCu2oacDHAR">—</strong><div class="metric-foot">尚待逐项完成试跑</div></div>
-          <div class="metric"><span class="metric-label">待研判观察</span><strong class="metric-value" id="metric-pending" data-sp-bindable="database" data-sp-database-id="DDi1sSKWyytQwPhqzw97Rz">—</strong><div class="metric-foot">只计已录入的事实记录</div></div>
-          <div class="metric"><span class="metric-label">进行中行动</span><strong class="metric-value" id="metric-actions" data-sp-bindable="database" data-sp-database-id="GO7cBEQ90vT4tx77KsGRjz">—</strong><div class="metric-foot">需明确负责人后形成闭环</div></div>
-        </div>
-        <div class="section-head"><div><h2>最新观察</h2><p>按发现时间排列；一条转载不计为多项独立证据。</p></div><button class="section-link" data-nav="events">查看事件观察 →</button></div>
-        <div class="signal-layout">
-          <section class="panel"><div class="panel-head"><h3>近期产品与市场事件</h3><span class="pill" id="event-count">0 条</span></div><div class="panel-body" id="recent-events"><div class="loading">正在读取工作台数据</div></div></section>
-          <section class="panel"><div class="panel-head"><h3>观察结构</h3><span class="pill">按专题</span></div><div class="panel-body"><div id="theme-breakdown" class="priority-list"></div><div class="source-note">任何“直接竞品”结论都需要产品、区域和客户项目的对应依据；否则保持在观察或参照层。</div></div></section>
-        </div>
-        <div class="section-head"><div><h2>品牌表达雷达</h2><p>单独观察竞争对手如何定位自己、讲述价值和进入客户视野。</p></div><button class="section-link" data-nav="brand-signals">查看品牌观察 →</button></div>
-        <div class="brand-overview">
-          <section class="panel"><div class="panel-head"><h3>品牌信息结构</h3><span class="pill" id="brand-signal-count" data-sp-bindable="database" data-sp-database-id="AGQVZpaiNLVfXEDra5AFZd">0 条品牌信号</span></div><div class="panel-body"><div class="brand-mix" id="brand-topic-mix"></div><div class="source-note">品牌观察覆盖定位与叙事、营销战役、客户案例、行业活动及管理层表达。统计仅反映已收录样本，不代表市场声量排名。</div></div></section>
-          <section class="panel"><div class="panel-head"><h3>最近的品牌表达</h3></div><div class="panel-body"><div class="brand-card-list" id="brand-recent"><div class="loading">正在读取品牌观察</div></div></div></section>
+        <div class="section-head"><div><h2>各家品牌叙事一览</h2><p>每家取最新一条品牌层表达，同期其他变化并列其后。</p></div></div>
+        <div class="table-wrap" id="brand-company-matrix"><div class="loading">正在读取品牌观察</div></div>
+        <div class="section-head"><div><h2>产品动态</h2><p>产品级发布与功能更新，与品牌层分开记录。</p></div><button class="section-link" data-nav="events">全部事件 →</button></div>
+        <div class="panel"><div class="panel-body compact-event-list" id="recent-events"><div class="loading">正在读取工作台数据</div></div></div>
+        <div class="overview-foot">
+          <p class="scope-line">证据等级：A 为官方一手页面；权威媒体转述标 B 并注明官方原文待核。页面未标注发布日期时以核验日标注。</p>
+          <button class="section-link" data-nav="competitors">竞品范围与产品映射 →</button>
         </div>
       </section>
 
       <section class="view" id="view-brand-signals" aria-labelledby="brand-signals-title">
-        <header class="page-head"><div><div class="eyebrow">Brand narrative radar</div><h1 id="brand-signals-title">品牌观察</h1><p class="page-intro">记录竞品在品牌定位、核心叙事、营销战役、客户案例、行业活动和管理层表达上的公开信息；品牌表达与具体产品功能分开看。</p></div></header>
-        <div class="notice">只记录可回查的公开表达，不把传播声量直接当作产品能力或市场份额。每条记录保留原文、发布日期和证据等级。</div>
+        <header class="page-head"><div><div class="eyebrow">Brand narrative radar</div><h1 id="brand-signals-title">品牌观察</h1><p class="page-intro">竞品整体品牌名称、理念与价值主张、整体定位和品牌叙事，以及重点产品的定位调整。</p></div></header>
         <div class="toolbar"><input class="field-control search-control" id="brand-search" type="search" aria-label="搜索品牌观察" placeholder="搜索公司、品牌表达、受众或渠道"><select class="field-control" id="brand-company-filter" aria-label="按竞品筛选品牌信号"><option value="">全部公司</option></select><select class="field-control" id="brand-topic-filter" aria-label="按品牌主题筛选"><option value="">全部品牌主题</option></select></div>
         <div class="brand-page-grid" id="brand-signal-list"><div class="loading">正在读取品牌观察</div></div>
       </section>
 
       <section class="view" id="view-events" aria-labelledby="events-title">
-        <header class="page-head"><div><div class="eyebrow">Evidence stream</div><h1 id="events-title">事件观察</h1><p class="page-intro">这里只录入可回查的事实与原始来源；市场影响判断和行动建议在对应记录中另行登记。</p></div></header>
-        <div class="notice">记录要求：保留原文链接、发布时间或发现时间、产品映射和证据等级。找不到发布日期时写“未核实”，不要用正文事件日期代替。</div>
+        <header class="page-head"><div><div class="eyebrow">Evidence stream</div><h1 id="events-title">事件观察</h1><p class="page-intro">可回查的公开产品事件与原始来源；不包含内部研判与跟进事项。</p></div></header>
         <div class="toolbar">
           <input class="field-control search-control" id="event-search" type="search" aria-label="搜索事件" placeholder="搜索标题、产品、公司或主题">
           <select class="field-control" id="event-company-filter" aria-label="按竞品筛选"><option value="">全部竞品</option></select>
@@ -486,16 +529,9 @@
       </section>
 
       <section class="view" id="view-sources" aria-labelledby="sources-title">
-        <header class="page-head"><div><div class="eyebrow">Source registry</div><h1 id="sources-title">来源注册表</h1><p class="page-intro">登记来源能证明什么、怎样检查和当前健康状态。页面已建立来源清单，实际抓取成功率尚未验证。</p></div></header>
-        <div class="notice">初始来源以厂商官方产品页/文档为主，状态均为“待试跑”。在跑通采集并确认页面变化可识别之前，不显示“监控正常”。</div>
+        <header class="page-head"><div><div class="eyebrow">Source registry</div><h1 id="sources-title">来源注册表</h1><p class="page-intro">取证入口与可证明范围。</p></div></header>
         <div class="toolbar"><input class="field-control search-control" id="source-search" type="search" aria-label="搜索来源" placeholder="搜索公司、产品、来源名称"><select class="field-control" id="source-status-filter" aria-label="按来源状态筛选"><option value="">全部状态</option></select></div>
         <div class="table-wrap" id="source-table-wrap"><div class="loading">正在读取来源</div></div>
-      </section>
-
-      <section class="view" id="view-actions" aria-labelledby="actions-title">
-        <header class="page-head"><div><div class="eyebrow">Follow-up queue</div><h1 id="actions-title">跟进事项</h1><p class="page-intro">把待核验的问题变成有责任人、有结果证据的工作项。负责人、权限与提醒策略尚未配置。</p></div></header>
-        <div class="toolbar"><select class="field-control" id="action-status-filter" aria-label="按行动状态筛选"><option value="">全部状态</option></select></div>
-        <div id="action-board" class="action-board"><div class="loading">正在读取行动项</div></div>
       </section>
     </main>
   </div>
