@@ -1,31 +1,27 @@
 (function () {
   "use strict";
 
-  var TABLE_IDS = {
-    competitors: "LX7cTeipv7QggiTNOhui9W",
-    product_map: "PFI1AUdOsuykhXyQnFRzoP",
-    sources: "pYKCZiewYZMnCu2oacDHAR",
-    observations: "DDi1sSKWyytQwPhqzw97Rz",
-    judgements: "SuUg6flYx7X42yLbNLpyas",
-    actions: "GO7cBEQ90vT4tx77KsGRjz",
-    brand_signals: "AGQVZpaiNLVfXEDra5AFZd"
-  };
-  var TABLE_KEYS = Object.keys(TABLE_IDS);
-  var WORKBENCH_QUERIES = {
-    competitors: function (db, cursor) { return db.query({ databaseId: "LX7cTeipv7QggiTNOhui9W", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); },
-    product_map: function (db, cursor) { return db.query({ databaseId: "PFI1AUdOsuykhXyQnFRzoP", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); },
-    sources: function (db, cursor) { return db.query({ databaseId: "pYKCZiewYZMnCu2oacDHAR", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); },
-    observations: function (db, cursor) { return db.query({ databaseId: "DDi1sSKWyytQwPhqzw97Rz", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); },
-    judgements: function (db, cursor) { return db.query({ databaseId: "SuUg6flYx7X42yLbNLpyas", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); },
-    actions: function (db, cursor) { return db.query({ databaseId: "GO7cBEQ90vT4tx77KsGRjz", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); },
-    brand_signals: function (db, cursor) { return db.query({ databaseId: "AGQVZpaiNLVfXEDra5AFZd", pageSize: 200, startCursor: cursor }).catch(function (error) { throw error; }); }
-  };
+  var TABLE_KEYS = ["competitors", "product_map", "sources", "observations", "brand_signals"];
   var DATA = {
-    competitors: [], product_map: [], sources: [], observations: [],
-    judgements: [], actions: [], brand_signals: []
+    competitors: [],
+    product_map: [],
+    sources: [],
+    observations: [],
+    brand_signals: []
   };
-  var THEMES = ["数据接入", "实时计算", "湖仓/离线分析", "数据开发治理", "数仓/OLAP", "搜索/向量检索", "私有化/信创", "AI/Agent", "品牌叙事", "客户案例", "商业信息", "生态合作", "其他"];
-  var BRAND_TOPICS = ["品牌命名与架构", "理念与价值主张", "整体品牌定位", "整体品牌叙事", "重点产品定位调整", "支撑整体主张的品牌活动", "管理层整体品牌表达", "其他整体品牌信息", "品牌定位", "核心叙事", "营销战役", "客户案例", "行业活动", "管理层表达", "生态合作", "产品发布与客户案例", "其他"];
+  var BRAND_TOPICS = [
+    "品牌命名与架构",
+    "理念与价值主张",
+    "整体品牌定位",
+    "整体品牌叙事",
+    "重点产品定位调整",
+    "支撑整体主张的品牌活动",
+    "管理层整体品牌表达",
+    "其他整体品牌信息"
+  ];
+  var PRODUCT_POSITION_TOPIC = "重点产品定位调整";
+  var NARRATIVE_VISIBLE = 6;
+  var narrativeExpanded = false;
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
   var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
   var field = function (row, name) { return row && row[name] != null ? String(row[name]) : ""; };
@@ -117,28 +113,6 @@
     return wrapper;
   }
 
-  function allRows(db, key, cursor, acc, guard) {
-    acc = acc || [];
-    guard = guard || 0;
-    if (guard > 100) return Promise.resolve(acc);
-    return WORKBENCH_QUERIES[key](db, cursor).then(function (result) {
-      var rows = result && Array.isArray(result.results) ? result.results : [];
-      acc = acc.concat(rows);
-      var next = result && result.nextCursor;
-      if (result && result.hasMore && next && next !== cursor && rows.length) return allRows(db, key, next, acc, guard + 1);
-      return acc;
-    });
-  }
-
-  function readFromWorkbench() {
-    var host = window.__SMART_PAGE__;
-    var db = host && host.database;
-    if (!db || typeof db.query !== "function") return Promise.reject(new Error("Workbench database unavailable"));
-    return TABLE_KEYS.reduce(function (chain, key) {
-      return chain.then(function () { return allRows(db, key).then(function (rows) { DATA[key] = rows; }); });
-    }, Promise.resolve());
-  }
-
   function readFromSnapshot() {
     var path = document.documentElement.getAttribute("data-public-data") || "./data/site.json";
     return fetch(path, { cache: "no-store" }).then(function (response) {
@@ -156,54 +130,185 @@
     });
   }
 
-  function assessmentFor(eventId) {
-    return DATA.judgements.filter(function (row) { return field(row, "事件编号") === eventId; });
+  function brandDate(row) {
+    var raw = field(row, "发布时间") || field(row, "发现时间");
+    var match = raw.match(/\d{4}-\d{2}-\d{2}/);
+    return match ? match[0] : "";
   }
 
-  function renderMetrics() {
-    $("#metric-competitors").textContent = DATA.competitors.length;
-    $("#metric-sources").textContent = DATA.sources.length;
-    var pending = DATA.observations.filter(function (row) { return assessmentFor(field(row, "事件编号")).length === 0; }).length;
-    $("#metric-pending").textContent = pending;
-    $("#metric-actions").textContent = DATA.actions.length;
-    var tested = DATA.sources.filter(function (row) { return ["正常", "已试跑"].indexOf(field(row, "运行状态")) >= 0; }).length;
-    var untried = DATA.sources.filter(function (row) { return field(row, "运行状态") === "待试跑"; }).length;
-    $("#source-health").textContent = tested + " 已试跑 / " + untried + " 待试跑";
-    $("#verified-count").textContent = DATA.judgements.filter(function (row) { return field(row, "审核状态") === "已核实" || field(row, "置信状态") === "已核实"; }).length;
-    $("#action-health").textContent = DATA.actions.length ? DATA.actions.length + " 条公开跟进" : "尚无跟进事项";
-    $("#event-count").textContent = DATA.observations.length + " 条";
-    $("#brand-signal-count").textContent = DATA.brand_signals.length + " 条品牌层信息";
+  function brandDateNote(row) {
+    var raw = field(row, "发布时间");
+    return raw.indexOf("核验日") >= 0 ? "核验日" : "";
   }
 
-  function renderRecent() {
-    var host = $("#recent-events");
+  function brandSorted(rows) {
+    return rows.slice().sort(function (a, b) {
+      return brandDate(b).localeCompare(brandDate(a)) || field(b, "发现时间").localeCompare(field(a, "发现时间"));
+    });
+  }
+
+  function brandMeta(row) {
+    var meta = node("div", "focus-meta");
+    meta.appendChild(node("span", "focus-company", field(row, "公司名称")));
+    meta.appendChild(pill(field(row, "品牌主题") || "未分类"));
+    var stamp = brandDate(row);
+    if (stamp) meta.appendChild(node("span", "", stamp + (brandDateNote(row) ? "（核验日）" : "")));
+    return meta;
+  }
+
+  function brandFoot(row) {
+    var foot = node("div", "focus-foot");
+    var context = [field(row, "传播渠道"), field(row, "活动/项目名称")].filter(Boolean).join(" · ");
+    if (context) foot.appendChild(node("span", "", context));
+    var grade = field(row, "证据等级");
+    if (grade) foot.appendChild(pill(grade.split("｜")[0], grade.indexOf("A") === 0 ? "done" : "pending"));
+    appendLink(foot, field(row, "原文链接"), field(row, "来源名称") || "查看原文");
+    return foot;
+  }
+
+  function renderBrandNarrative() {
+    var host = $("#brand-narrative-list");
+    if (!host) return;
     host.textContent = "";
-    var rows = DATA.observations.slice().sort(function (a, b) { return field(b, "发现时间").localeCompare(field(a, "发现时间")); }).slice(0, 5);
+    // Any brand signal not classified as product positioning is shown in the narrative panel so nothing is silently dropped.
+    var rows = brandSorted(DATA.brand_signals.filter(function (row) { return field(row, "品牌主题") !== PRODUCT_POSITION_TOPIC; }));
+    var count = $("#brand-narrative-count");
+    if (count) count.textContent = rows.length ? rows.length + " 条" : "暂无";
+    if (!rows.length) {
+      var empty = node("div", "empty-state");
+      empty.appendChild(node("div", "empty-mark", "✳"));
+      empty.appendChild(node("strong", "", "暂无整体品牌层记录"));
+      empty.appendChild(node("p", "", "新增记录应聚焦品牌名称、理念价值、整体定位或品牌叙事。"));
+      host.appendChild(empty);
+      return;
+    }
+    var visible = narrativeExpanded ? rows : rows.slice(0, NARRATIVE_VISIBLE);
+    visible.forEach(function (row) {
+      var item = node("article", "focus-item");
+      item.appendChild(brandMeta(row));
+      item.appendChild(node("h3", "focus-title", field(row, "信号标题")));
+      item.appendChild(node("p", "focus-claim", field(row, "核心表达")));
+      if (field(row, "传播摘要")) item.appendChild(node("p", "focus-context", field(row, "传播摘要")));
+      item.appendChild(brandFoot(row));
+      host.appendChild(item);
+    });
+    if (rows.length > NARRATIVE_VISIBLE) {
+      var more = node("button", "section-link", narrativeExpanded ? "收起" : "展开其余 " + (rows.length - NARRATIVE_VISIBLE) + " 条");
+      more.type = "button";
+      more.addEventListener("click", function () {
+        narrativeExpanded = !narrativeExpanded;
+        renderBrandNarrative();
+      });
+      host.appendChild(more);
+    }
+  }
+
+  function renderBrandProduct() {
+    var host = $("#brand-product-list");
+    if (!host) return;
+    host.textContent = "";
+    var rows = brandSorted(DATA.brand_signals.filter(function (row) { return field(row, "品牌主题") === PRODUCT_POSITION_TOPIC; }));
+    var count = $("#brand-product-count");
+    if (count) count.textContent = rows.length ? rows.length + " 条" : "暂无";
     if (!rows.length) {
       var empty = node("div", "empty-state");
       empty.appendChild(node("div", "empty-mark", "0"));
-      empty.appendChild(node("strong", "", "事件库为空"));
-      empty.appendChild(node("p", "", "这里反映已登记的数据，不代表市场没有变化。"));
+      empty.appendChild(node("strong", "", "暂无重点产品定位调整"));
+      empty.appendChild(node("p", "", "重点产品重新定位时登记于此。"));
       host.appendChild(empty);
       return;
     }
     rows.forEach(function (row) {
-      var item = node("div", "priority-item");
-      var dot = node("span", "priority-dot");
-      dot.setAttribute("aria-hidden", "true");
-      var copy = node("span", "");
-      copy.appendChild(node("strong", "", field(row, "标题")));
-      copy.appendChild(node("div", "muted-small", field(row, "竞品公司") + " · " + field(row, "主题")));
-      item.appendChild(dot);
-      item.appendChild(copy);
-      var judged = assessmentFor(field(row, "事件编号")).length > 0;
-      item.appendChild(pill(judged ? "已关联研判" : "未关联研判", judged ? "done" : "pending"));
+      var item = node("article", "side-item");
+      item.appendChild(brandMeta(row));
+      item.appendChild(node("h3", "side-title", field(row, "信号标题")));
+      if (field(row, "核心表达")) item.appendChild(node("p", "side-claim", field(row, "核心表达")));
+      item.appendChild(brandFoot(row));
+      host.appendChild(item);
+    });
+  }
+
+  function renderBrandMatrix() {
+    var host = $("#brand-company-matrix");
+    if (!host) return;
+    host.textContent = "";
+    var groups = {};
+    DATA.brand_signals.forEach(function (row) {
+      var name = field(row, "公司名称") || "未标注公司";
+      if (!groups[name]) groups[name] = [];
+      groups[name].push(row);
+    });
+    var names = Object.keys(groups).sort(function (a, b) {
+      return brandDate(brandSorted(groups[b])[0]).localeCompare(brandDate(brandSorted(groups[a])[0])) || a.localeCompare(b, "zh-CN");
+    });
+    if (!names.length) {
+      var empty = node("div", "empty-state");
+      empty.appendChild(node("div", "empty-mark", "✳"));
+      empty.appendChild(node("strong", "", "品牌观察库为空"));
+      empty.appendChild(node("p", "", "该表目前为空。"));
+      host.appendChild(empty);
+      return;
+    }
+    host.appendChild(table(["竞品", "最新品牌层表达", "主题", "时间", "原文"], names.map(function (name) {
+      var rows = brandSorted(groups[name]);
+      var lead = rows[0];
+      var cell = node("div", "");
+      cell.appendChild(node("strong", "", field(lead, "信号标题")));
+      if (field(lead, "核心表达")) cell.appendChild(node("div", "matrix-lead", field(lead, "核心表达")));
+      var others = rows.slice(1).map(function (row) { return brandDate(row) + "　" + field(row, "信号标题"); });
+      if (others.length) cell.appendChild(node("div", "matrix-others", "同期：" + others.join("；")));
+      var link = node("div", "");
+      appendLink(link, field(lead, "原文链接"), field(lead, "来源名称") || "查看原文");
+      var stamp = brandDate(lead);
+      return [name, cell, field(lead, "品牌主题") || "未分类", stamp ? stamp + (brandDateNote(lead) ? "（核验日）" : "") : "未记录", link];
+    })));
+  }
+
+  function renderMetrics() {
+    var eventCount = $("#event-count");
+    if (eventCount) eventCount.textContent = DATA.observations.length + " 条";
+    var brandCount = $("#brand-signal-count");
+    if (brandCount) brandCount.textContent = DATA.brand_signals.length + " 条";
+  }
+
+  function marketRecent(rows) {
+    return rows.slice().sort(function (a, b) {
+      var aDate = field(a, "发布时间") || field(a, "发现时间");
+      var bDate = field(b, "发布时间") || field(b, "发现时间");
+      return bDate.localeCompare(aDate) || field(b, "发现时间").localeCompare(field(a, "发现时间"));
+    });
+  }
+
+  function renderRecent() {
+    var host = $("#recent-events");
+    if (!host) return;
+    host.textContent = "";
+    var rows = marketRecent(DATA.observations).slice(0, 6);
+    if (!rows.length) {
+      var empty = node("div", "empty-state");
+      empty.appendChild(node("div", "empty-mark", "0"));
+      empty.appendChild(node("strong", "", "事件库为空"));
+      empty.appendChild(node("p", "", "该表目前为空。"));
+      host.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) {
+      var item = node("article", "compact-event");
+      item.appendChild(node("h3", "compact-event-title", field(row, "标题")));
+      var meta = node("div", "compact-event-meta");
+      meta.appendChild(node("span", "", field(row, "竞品公司") + " · " + dateText(field(row, "发布时间") || field(row, "发现时间"))));
+      var grade = field(row, "证据等级") || "未标注";
+      meta.appendChild(pill(grade.split("｜")[0], grade.indexOf("A") === 0 ? "done" : "pending"));
+      appendLink(meta, field(row, "原文链接"), "原文");
+      item.appendChild(meta);
+      item.appendChild(node("div", "compact-event-map", field(row, "竞品产品") + " → 腾讯云 " + field(row, "腾讯云产品线")));
       host.appendChild(item);
     });
   }
 
   function renderThemes() {
     var host = $("#theme-breakdown");
+    if (!host) return;
     host.textContent = "";
     var counts = {};
     DATA.observations.forEach(function (row) { var theme = field(row, "主题") || "未分类"; counts[theme] = (counts[theme] || 0) + 1; });
@@ -221,38 +326,9 @@
   }
 
   function renderBrandSummary() {
-    var mix = $("#brand-topic-mix");
-    mix.textContent = "";
-    var groups = [
-      { label: "整体品牌定位与叙事", topics: ["整体品牌定位", "整体品牌叙事", "理念与价值主张", "品牌命名与架构"] },
-      { label: "重点产品定位调整", topics: ["重点产品定位调整"] },
-      { label: "品牌活动与管理层表达", topics: ["支撑整体主张的品牌活动", "管理层整体品牌表达"] },
-      { label: "存量待重分类记录", topics: ["品牌定位", "核心叙事", "营销战役", "客户案例", "行业活动", "管理层表达", "生态合作", "产品发布与客户案例", "其他"] }
-    ];
-    groups.forEach(function (group) {
-      var row = node("div", "brand-mix-row");
-      row.appendChild(node("span", "", group.label));
-      row.appendChild(node("strong", "", DATA.brand_signals.filter(function (item) { return group.topics.indexOf(field(item, "品牌主题")) >= 0; }).length));
-      mix.appendChild(row);
-    });
-    var host = $("#brand-recent");
-    host.textContent = "";
-    var rows = DATA.brand_signals.slice().sort(function (a, b) { return field(b, "发布时间").localeCompare(field(a, "发布时间")); }).slice(0, 3);
-    if (!rows.length) {
-      var empty = node("div", "empty-state");
-      empty.appendChild(node("div", "empty-mark", "✳"));
-      empty.appendChild(node("strong", "", "暂无品牌观察记录"));
-      empty.appendChild(node("p", "", "该表目前为空。"));
-      host.appendChild(empty);
-      return;
-    }
-    rows.forEach(function (row) {
-      var card = node("article", "brand-signal-card");
-      card.appendChild(node("div", "brand-signal-meta", field(row, "公司名称") + " · " + dateText(field(row, "发布时间"))));
-      card.appendChild(node("h3", "", field(row, "信号标题")));
-      card.appendChild(node("p", "", field(row, "核心表达")));
-      host.appendChild(card);
-    });
+    renderBrandNarrative();
+    renderBrandProduct();
+    renderBrandMatrix();
   }
 
   function renderCompanyFilters() {
@@ -261,21 +337,22 @@
     options($("#brand-company-filter"), companies, "全部公司");
     options($("#company-role-filter"), Array.from(new Set(DATA.competitors.map(function (row) { return field(row, "竞争角色"); }).filter(Boolean))).map(function (value) { return { value: value, label: value }; }), "全部角色");
     options($("#event-theme-filter"), Array.from(new Set(DATA.observations.map(function (row) { return field(row, "主题"); }).filter(Boolean))).map(function (value) { return { value: value, label: value }; }), "全部主题");
-    options($("#brand-topic-filter"), BRAND_TOPICS.map(function (value) { return { value: value, label: value }; }), "全部品牌主题");
+    var brandTopics = Array.from(new Set(BRAND_TOPICS.concat(DATA.brand_signals.map(function (row) { return field(row, "品牌主题"); }).filter(Boolean))));
+    options($("#brand-topic-filter"), brandTopics.map(function (value) { return { value: value, label: value }; }), "全部品牌主题");
   }
 
   function renderEvents() {
     var host = $("#event-table-wrap");
+    if (!host) return;
     host.textContent = "";
     var term = ($("#event-search").value || "").toLocaleLowerCase("zh-CN");
     var company = $("#event-company-filter").value;
     var theme = $("#event-theme-filter").value;
-    var rows = DATA.observations.filter(function (row) {
+    var rows = marketRecent(DATA.observations).filter(function (row) {
       var bag = ["标题", "竞品公司", "竞品产品", "腾讯云产品线", "主题"].map(function (key) { return field(row, key); }).join(" ").toLocaleLowerCase("zh-CN");
       return (!term || bag.indexOf(term) >= 0) && (!company || field(row, "竞品编码") === company) && (!theme || field(row, "主题") === theme);
     });
-    host.appendChild(table(["事件 / 主题", "公司与产品映射", "发布时间", "证据", "研判状态", "原文"], rows.map(function (row) {
-      var eventId = field(row, "事件编号");
+    host.appendChild(table(["事件 / 主题", "公司与产品映射", "发布时间", "证据", "原文"], rows.map(function (row) {
       var title = node("div", "");
       title.appendChild(node("strong", "", field(row, "标题")));
       title.appendChild(node("div", "muted-small", field(row, "主题") + " · " + field(row, "事件类型")));
@@ -284,40 +361,13 @@
       companyCell.appendChild(node("div", "muted-small", field(row, "竞品产品") + " → " + field(row, "腾讯云产品线")));
       var source = node("div", "");
       appendLink(source, field(row, "原文链接"), "查看原文");
-      return [title, companyCell, dateText(field(row, "发布时间") || field(row, "发现时间")), pill(field(row, "证据等级"), field(row, "证据等级").indexOf("A") === 0 ? "done" : "pending"), pill(assessmentFor(eventId).length ? "已关联研判" : "未关联研判", "pending"), source];
+      return [title, companyCell, dateText(field(row, "发布时间") || field(row, "发现时间")), pill(field(row, "证据等级"), field(row, "证据等级").indexOf("A") === 0 ? "done" : "pending"), source];
     })));
-    renderJudgements();
-  }
-
-  function renderJudgements() {
-    var view = $("#view-events");
-    var section = document.getElementById("public-judgements");
-    if (!section) {
-      section = node("section", "");
-      section.id = "public-judgements";
-      var heading = node("div", "section-head");
-      var group = node("div", "");
-      group.appendChild(node("h2", "", "人工研判"));
-      group.appendChild(node("p", "", "与事件事实分列展示，保留研判结论、影响假设、复核状态与替代解释。"));
-      heading.appendChild(group);
-      section.appendChild(heading);
-      var anchor = $("#event-table-wrap");
-      anchor.parentNode.insertBefore(section, anchor.nextSibling);
-    }
-    var existing = section.querySelector(".table-wrap, .empty-state");
-    if (existing) existing.remove();
-    var rows = DATA.judgements.map(function (row) {
-      var event = DATA.observations.find(function (item) { return field(item, "事件编号") === field(row, "事件编号"); });
-      var ref = node("div", "");
-      ref.appendChild(node("strong", "", event ? field(event, "标题") : field(row, "事件编号")));
-      ref.appendChild(node("div", "muted-small", field(row, "事件编号")));
-      return [ref, field(row, "研判结论"), field(row, "影响假设"), field(row, "置信状态") + " · " + field(row, "审核状态"), field(row, "复核人") + " · " + dateText(field(row, "复核日期")), field(row, "替代解释")];
-    });
-    section.appendChild(table(["关联事件", "研判结论", "影响假设", "置信 / 审核", "复核信息", "替代解释"], rows));
   }
 
   function renderCompanies() {
     var host = $("#company-grid");
+    if (!host) return;
     host.textContent = "";
     var term = ($("#company-search").value || "").toLocaleLowerCase("zh-CN");
     var role = $("#company-role-filter").value;
@@ -348,6 +398,7 @@
 
   function renderMappings() {
     var host = $("#mapping-table-wrap");
+    if (!host) return;
     host.textContent = "";
     host.appendChild(table(["竞品", "竞品产品", "腾讯云产品线", "主题", "竞争角色", "启用条件"], DATA.product_map.map(function (row) {
       return [field(row, "竞品公司"), field(row, "竞品产品"), field(row, "腾讯云产品线"), field(row, "场景主题"), field(row, "关系类型"), field(row, "启用条件")];
@@ -363,6 +414,7 @@
       return (!term || bag.indexOf(term) >= 0) && (!company || field(row, "竞品编码") === company) && (!topic || field(row, "品牌主题") === topic);
     });
     var host = $("#brand-signal-list");
+    if (!host) return;
     host.textContent = "";
     if (!rows.length) {
       var empty = node("div", "empty-state");
@@ -372,17 +424,15 @@
       host.appendChild(empty);
       return;
     }
-    rows.forEach(function (row) {
+    brandSorted(rows).forEach(function (row) {
       var card = node("article", "brand-signal-card");
-      card.appendChild(node("div", "brand-signal-meta", field(row, "品牌主题") + " · " + field(row, "公司名称") + " · " + dateText(field(row, "发布时间"))));
+      card.appendChild(brandMeta(row));
       card.appendChild(node("h3", "", field(row, "信号标题")));
       card.appendChild(node("p", "", field(row, "核心表达")));
       var context = [field(row, "目标受众") ? "受众：" + field(row, "目标受众") : "", field(row, "传播渠道") ? "渠道：" + field(row, "传播渠道") : "", field(row, "活动/项目名称")].filter(Boolean).join(" · ");
       if (context) card.appendChild(node("div", "brand-signal-meta", context));
       if (field(row, "传播摘要")) card.appendChild(node("p", "", field(row, "传播摘要")));
-      var link = node("div", "brand-signal-meta");
-      appendLink(link, field(row, "原文链接"), field(row, "来源名称") || "查看原文");
-      card.appendChild(link);
+      card.appendChild(brandFoot(row));
       host.appendChild(card);
     });
   }
@@ -398,43 +448,17 @@
       return (!term || bag.indexOf(term) >= 0) && (!status || field(row, "运行状态") === status);
     });
     var host = $("#source-table-wrap");
+    if (!host) return;
     host.textContent = "";
     host.appendChild(table(["来源 / 公司", "可证明范围", "建议频率", "运行状态", "最近检查"], rows.map(function (row) {
       var source = node("div", "");
       source.appendChild(node("strong", "", field(row, "来源名称")));
       source.appendChild(node("div", "muted-small", field(row, "竞品编码") + " · " + field(row, "来源类型")));
       appendLink(source, field(row, "来源链接"), "打开来源");
-      return [source, field(row, "可证明范围"), field(row, "建议频率"), pill(field(row, "运行状态"), field(row, "运行状态") === "正常" ? "done" : "pending"), field(row, "最近检查") || "尚未试跑"];
+      var runStatus = field(row, "运行状态");
+      var badgeKind = (runStatus === "正常" || runStatus === "已试跑") ? "done" : "pending";
+      return [source, field(row, "可证明范围"), field(row, "建议频率"), pill(runStatus, badgeKind), field(row, "最近检查") || "尚未试跑"];
     })));
-  }
-
-  function renderActions() {
-    var filter = $("#action-status-filter").value;
-    var statuses = Array.from(new Set(DATA.actions.map(function (row) { return field(row, "行动状态"); }).filter(Boolean)));
-    options($("#action-status-filter"), statuses.map(function (value) { return { value: value, label: value }; }), "全部状态");
-    if (filter) $("#action-status-filter").value = filter;
-    var rows = DATA.actions.filter(function (row) { return !filter || field(row, "行动状态") === filter; });
-    var host = $("#action-board");
-    host.textContent = "";
-    if (!rows.length) {
-      var empty = node("div", "empty-state");
-      empty.appendChild(node("div", "empty-mark", "↗"));
-      empty.appendChild(node("strong", "", DATA.actions.length ? "当前筛选下没有跟进事项" : "跟进事项库为空"));
-      empty.appendChild(node("p", "", DATA.actions.length ? "调整状态筛选。" : "该表目前为空。"));
-      host.appendChild(empty);
-      return;
-    }
-    rows.forEach(function (row) {
-      var item = node("article", "action-row");
-      var main = node("div", "");
-      main.appendChild(node("h3", "action-title", field(row, "行动内容")));
-      var event = DATA.observations.find(function (entry) { return field(entry, "事件编号") === field(row, "事件编号"); });
-      main.appendChild(node("div", "action-meta", (event ? field(event, "标题") : field(row, "事件编号")) + " · 责任人：" + (field(row, "责任人") || "待确认") + " · 截止：" + (field(row, "截止日期") || "未设定")));
-      if (field(row, "结果证据")) main.appendChild(node("div", "muted-small", "结果：" + field(row, "结果证据")));
-      item.appendChild(main);
-      item.appendChild(pill(field(row, "行动状态") || "待处理", field(row, "行动状态") === "已完成" ? "done" : "pending"));
-      host.appendChild(item);
-    });
   }
 
   function renderAll() {
@@ -447,7 +471,6 @@
     renderEvents();
     renderCompanies();
     renderSources();
-    renderActions();
     renderBrandSummary();
     renderBrandSignals();
   }
@@ -483,20 +506,17 @@
     ["#brand-search", "#brand-company-filter", "#brand-topic-filter"].forEach(function (selector) {
       var el = $(selector); if (el) el.addEventListener(selector === "#brand-search" ? "input" : "change", renderBrandSignals);
     });
-    var actionFilter = $("#action-status-filter");
-    if (actionFilter) actionFilter.addEventListener("change", renderActions);
   }
 
   bindEvents();
-  var source = window.__SMART_PAGE__ && window.__SMART_PAGE__.database ? readFromWorkbench() : readFromSnapshot();
-  source.then(renderAll).catch(function (error) {
+  readFromSnapshot().then(renderAll).catch(function (error) {
     console.error("[public read-only] data load failed", error);
     var banner = $("#error-banner");
     if (banner) {
       banner.textContent = "数据加载失败。请刷新后重试；页面没有用演示数据替代真实数据。";
       banner.style.display = "block";
     }
-    ["#source-health", "#verified-count", "#action-health", "#metric-competitors", "#metric-sources", "#metric-pending", "#metric-actions"].forEach(function (selector) {
+    ["#event-count", "#brand-signal-count", "#brand-narrative-count", "#brand-product-count"].forEach(function (selector) {
       var el = $(selector); if (el) el.textContent = "—";
     });
   });
